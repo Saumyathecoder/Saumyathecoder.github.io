@@ -1,9 +1,8 @@
 /* Case study: night at the top, then a calm daylight page for reading. */
-.case-nav { position: absolute; transition: none; } .case-nav::before { display: none; }
 .case-top { background: linear-gradient(var(--midnight), var(--night) 45%, var(--blue-hour)); padding: 150px 0 80px; }
-.case-top h1 { font-size: clamp(2.6rem, 1.3rem + 5.2vw, 5.6rem); line-height: 1.02; letter-spacing: -.042em; max-width: 14em; }
+.case-top h1 { font-size: clamp(2.6rem, 1.3rem + 5.2vw, 5.6rem); line-height: 1.02; max-width: 14em; }
 .case-top .sub { max-width: 58ch; margin-top: 26px; }
-.paused { margin-top: 24px; background: #14205a; border-radius: 16px; padding: 14px 20px; width: fit-content; }
+.paused { margin-top: 24px; background: #14205a; border-radius: 16px; padding: 14px 20px; width: fit-content; max-width: 64ch; }
 .video { margin-top: 44px; aspect-ratio: 16 / 9; border-radius: 26px; overflow: hidden; background: var(--lamp); }
 .video iframe { width: 100%; height: 100%; border: 0; display: block; }
 .video-start { position: relative; display: grid; place-items: center; height: 100%; text-decoration: none; }
@@ -15,6 +14,10 @@
 .video-art .art-gate { left: 31%; top: 16%; bottom: 16%; width: 10px; }
 .video-art .art-sheet { right: 7%; top: 27%; width: 23%; font-size: clamp(.7rem, 1.4vw, 1.15rem); }
 .video-art .art-sheet b, .video-art .art-sheet span { padding: 8% 8%; }
+.video.is-call { background: radial-gradient(80% 120% at 50% 50%, #3d6bff, #1a37ad 60%, #10237a); }
+.is-call .video-start > .btn { --pill: #fff; --pill-ink: var(--ink); align-self: end; margin-bottom: 7%; }
+.is-call .video-art { color: #fff; display: flex; align-items: center; justify-content: center; gap: clamp(16px, 4vw, 48px); padding-bottom: 12%; font-family: var(--head); font-size: clamp(1.1rem, 2.6vw, 2rem); }
+.is-call .art-bars { height: 40%; gap: clamp(4px, .9vw, 10px); } .is-call .art-bars i { width: clamp(4px, .9vw, 10px); height: var(--h); border-radius: 5px; }
 .video-note { margin-top: 16px; font-size: 1rem; max-width: 70ch; color: #dbe4ff; }
 
 .case-body { background: linear-gradient(var(--blue-hour), #7c96ea 120px, #e9b7c4 210px, var(--peach) 270px, #f7fbff 400px, var(--morning)); padding: 330px 0 120px; }
@@ -28,15 +31,15 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; backgrou
 
 .steps { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px 48px; counter-reset: s; }
 .steps li { counter-increment: s; padding-top: 18px; border-top: 2px solid var(--ink); }
-.steps li::before { content: counter(s); font-family: var(--serif); font-size: 2.6rem; line-height: 1; letter-spacing: -.04em; color: var(--first-light); display: block; margin-bottom: 14px; }
-.steps h3, .fixes dt, .limits h3 { font-family: var(--serif); font-size: 1.4rem; line-height: 1.2; letter-spacing: -.02em; }
+.steps li::before { content: counter(s); font-family: var(--head); font-size: 2.6rem; line-height: 1; color: var(--first-light); display: block; margin-bottom: 14px; }
+.steps h3, .fixes dt, .limits h3 { font-family: var(--head); font-size: 1.4rem; line-height: 1.2; }
 .steps p { margin-top: 8px; }
 
 .diagram-box { margin-top: 34px; background: #fff; border-radius: 18px; padding: clamp(18px, 3vw, 40px); }
 .diagram { width: 100%; height: auto; overflow: visible; font-size: 16px; } .diagram.tall { display: none; }
-.diagram text { fill: var(--ink-soft); font-family: var(--sans); }
+.diagram text { fill: var(--ink-soft); font-family: var(--text); }
 .d-box rect { fill: #eaf1fd; } .d-box.bad rect { fill: #ffeadb; }
-.diagram .d-t { fill: var(--ink); font-size: 19px; font-family: var(--serif); letter-spacing: -.01em; }
+.diagram .d-t { fill: var(--ink); font-size: 19px; font-family: var(--head); }
 .diagram .d-l { font-size: 15px; fill: #2a4bb0; } .diagram .d-l.bad { fill: #9a3d12; }
 .d-line { fill: none; stroke: #2f5ccf; stroke-width: 2; } .d-line.bad { stroke: #c2561f; }
 .d-head { fill: #2f5ccf; } .d-head-bad { fill: #c2561f; }
@@ -44,7 +47,7 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; backgrou
 .tests { margin-top: 32px; width: 100%; border-collapse: collapse; line-height: 1.45; }
 .tests th { font-weight: 400; text-align: left; vertical-align: top; } .tests td { vertical-align: top; }
 .tests thead th { color: var(--ink-soft); padding: 0 24px 12px 0; }
-.tests tbody th { font-family: var(--serif); font-size: 1.25rem; letter-spacing: -.015em; width: 21%; }
+.tests tbody th { font-family: var(--head); font-size: 1.25rem; width: 21%; }
 .tests tbody th, .tests tbody td { padding: 18px 24px 18px 0; border-top: 1px solid rgb(16 26 63 / .22); }
 .pass { background: #c9f2d8; color: #0a3a1f; border-radius: 14px; padding: 4px 13px; white-space: nowrap; }
 .more-tests { margin-top: 56px; }
@@ -53,6 +56,9 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; backgrou
 
 .shots { margin-top: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 44px 40px; align-items: end; }
 .shots img { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px rgb(16 26 63 / .12); }
+.shots.story { align-items: start; } .shots .tall { grid-row: span 2; }
+.shots .long { grid-column: 1 / -1; min-width: 0; } .long-view { overflow-x: auto; border-radius: 12px; background: #161616; }
+.shots .long img { box-shadow: none; border-radius: 0; } .shots .long figcaption { min-height: 0; }
 .shots figcaption { margin-top: 12px; color: var(--ink-soft); font-size: 1rem; line-height: 1.5; min-height: 3em; }
 
 .fixes { margin-top: 32px; }
@@ -65,14 +71,13 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; backgrou
 
 @media (max-width: 860px) {
   .steps { grid-template-columns: 1fr; gap: 32px; } .shots, .fixes > div { grid-template-columns: 1fr; } .limits { columns: 1; }
-  .shots figcaption { min-height: 0; }
+  .shots figcaption { min-height: 0; } .shots .long img { width: auto; max-width: none; height: var(--tall, 170px); }
   .diagram.wide { display: none; } .diagram.tall { display: block; max-width: 420px; margin-inline: auto; }
   .tests thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .tests, .tests tbody, .tests tr, .tests th, .tests td { display: block; width: auto !important; }
   .tests tr { border-top: 1px solid rgb(16 26 63 / .22); padding: 22px 0; }
   .tests tbody th, .tests tbody td { border: 0; padding: 0 0 8px; }
   .tests td[data-l]::before { content: attr(data-l); display: block; color: var(--ink-soft); font-size: .95rem; }
-  .case-nav nav { display: none; }
 }
 @media (max-width: 560px) {
   .case-top { padding: 110px 0 60px; } .case-body section { padding-top: 68px; }

@@ -97,16 +97,16 @@
   if (call) { setPin(); wide.addEventListener('change', function () { setPin(); onFrame(); }); }
 
   /* ---------- Everything tied to scroll position ---------- */
-  var nav = $('nav'), corner = $('corner'), clock = $('clock'), dial = $('dial'), sun = $('sun'), dawn = $('dawn');
-  var marks = all('[data-clock]'), cards = all('.card'), links = all('.nav nav a');
-  var lastY = scrollY, queued = false;
+  var clock = $('clock'), dial = $('dial'), sun = $('sun'), dawn = $('dawn');
+  var marks = all('[data-clock]'), cards = all('.card');
+  var queued = false;
   function timeText(min) {
     var h = Math.floor(min / 60), m = Math.floor(min % 60);
     return h + ':' + (m < 10 ? '0' : '') + m + ' AM';
   }
   function onFrame() {
     queued = false;
-    var y = scrollY, vh = innerHeight, middle = vh * .5;
+    var y = scrollY, vh = innerHeight;
 
     // the clock runs from 2:07 AM at the top to 8 AM at the end
     var pts = [];
@@ -127,21 +127,7 @@
     dial.style.setProperty('--sunrise', light); dial.classList.toggle('sun-up', mins >= 400);
     root.dispatchEvent(new CustomEvent('daylight', { detail: light }));
 
-    // text colour of the fixed parts
-    var toneAt = function (line) {
-      var t = 'night';
-      all('main [data-tone]').forEach(function (el) { var r = el.getBoundingClientRect(); if (r.top <= line && r.bottom > line) t = el.dataset.tone; });
-      return t;
-    };
     var dawnBox = dawn.getBoundingClientRect();
-    nav.dataset.tone = dawnBox.top < -dawnBox.height * .3 ? 'day' : toneAt(32);
-
-    if (Math.abs(y - lastY) > 6) { nav.classList.toggle('away', y > lastY && y > vh * .5); lastY = y; }
-    var menu = document.querySelector('.nav-menu'); if (menu.open && nav.classList.contains('away')) menu.open = false;
-
-    var here = '';
-    ['projects', 'services', 'experience', 'contact'].forEach(function (id) { if ($(id).getBoundingClientRect().top <= middle) here = id; });
-    links.forEach(function (a) { if (a.hash === '#' + here) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
 
     if (calm) return;
     if (pinned) {
@@ -166,69 +152,11 @@
   addEventListener('resize', queue);
   onFrame();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { shown = -1; onFrame(); });
-  all('.nav-menu a').forEach(function (a) { a.addEventListener('click', function () { document.querySelector('.nav-menu').open = false; }); });
 
-  /* ---------- India time, live ---------- */
-  function fmt(date, zone, o) { return new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: zone }, o)).format(date).replace(/[\u202f\u00a0]/g, ' '); }
-  function tick() { $('india-time').textContent = ', ' + fmt(new Date(), 'Asia/Kolkata', { hour: 'numeric', minute: '2-digit' }); }
-  try { tick(); setInterval(tick, 15000); } catch (e) {}
-
-  /* ---------- When I'm online: weekdays, 10 PM to 1 AM in India ---------- */
-  (function () {
-    var week = $('free-week'), zonesEl = $('free-zones'), now = $('free-now');
-    var mine;
-    try { mine = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { return; }
-    // next Monday, 10 PM India time (16:30 UTC)
-    var mon = new Date(); mon.setUTCHours(16, 30, 0, 0);
-    mon.setUTCDate(mon.getUTCDate() + ((8 - mon.getUTCDay()) % 7 || 7));
-    var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-    var short = function (d, z) { return fmt(d, z, { hour: 'numeric', minute: '2-digit' }).replace(':00', ''); };
-    var range = function (z) {
-      var a = short(mon, z), b = short(new Date(+mon + 108e5), z);
-      return (a.slice(-2) === b.slice(-2) ? a.slice(0, -3) : a) + ' to ' + b;
-    };
-    $('us-hours').textContent = range('America/New_York');
-    $('uk-hours').textContent = range('Europe/London');
-
-    var zones = [['US Eastern', 'America/New_York'], ['UK', 'Europe/London'], ['India', 'Asia/Kolkata']];
-    if (mine === 'Asia/Calcutta') mine = 'Asia/Kolkata';
-    var home = zones.filter(function (z) { return z[1] === mine; })[0];
-    if (!home) { home = ['Your time', mine]; zones.unshift(home); }
-
-    var html = '<span></span>' + DAYS.map(function (d) { return '<span class="dn">' + d + '</span>'; }).join('') +
-      '<div class="axis"><span style="top:25%">6 AM</span><span style="top:50%">Noon</span><span style="top:75%">6 PM</span></div>' +
-      DAYS.map(function () { return '<div class="dc"></div>'; }).join('');
-    week.innerHTML = html;
-    var cols = all('.dc', week), slots = [];
-    for (var i = 0; i < 10; i++) { var s = document.createElement('div'); s.className = 'slot'; s.style.setProperty('--i', i % 5); slots.push(s); }
-
-    function show(zone, label) {
-      var first = 0;
-      for (var d = 0; d < 5; d++) {
-        var start = new Date(+mon + d * 864e5);
-        var p = {}; new Intl.DateTimeFormat('en-US', { timeZone: zone, weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(start).forEach(function (x) { p[x.type] = x.value; });
-        var col = DAYS.indexOf(p.weekday), from = +p.hour + p.minute / 60, over = Math.max(0, from + 3 - 24);
-        if (!d) first = col;
-        place(slots[d], col, from, 3 - over); place(slots[d + 5], (col + 1) % 7, 0, over);
-      }
-      now.textContent = (first ? 'Tuesday to Saturday, ' : 'Weekdays, ') + range(zone) + (label === 'Your time' ? ' your time' : label === 'India' ? ' India time' : label === 'UK' ? ' UK time' : ' US Eastern');
-      all('button', zonesEl).forEach(function (b) { b.setAttribute('aria-pressed', String(b.textContent === label)); });
-    }
-    function place(el, col, from, len) {
-      if (!len) { el.remove(); return; }
-      if (el.parentElement !== cols[col]) cols[col].appendChild(el);
-      el.style.top = from / 24 * 100 + '%'; el.style.height = len / 24 * 100 + '%';
-    }
-    zones.forEach(function (z) {
-      var b = document.createElement('button'); b.type = 'button'; b.textContent = z[0];
-      b.addEventListener('click', function () { show(z[1], z[0]); }); zonesEl.appendChild(b);
-    });
-    now.setAttribute('aria-live', 'polite');
-    show(home[1], home[0]);
-    week.hidden = false; zonesEl.hidden = false;
-    if (calm) week.classList.add('on');
-    else new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { week.classList.add('on'); o.disconnect(); } }, { threshold: .5 }).observe(week);
-  })();
+  /* ---------- After you email me: the steps fill in one by one ---------- */
+  var next = $('next');
+  if (calm) next.classList.add('on');
+  else new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { next.classList.add('on'); o.disconnect(); } }, { threshold: .45 }).observe(next);
 
   /* ---------- Sound: off until asked for ---------- */
   var sound = $('sound');

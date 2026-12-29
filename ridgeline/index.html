@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ridgeline AI Receptionist, by Saumya Joshi</title>
+<meta name="description" content="Case study: an AI phone receptionist that answers in English and Spanish, books visits during the call and sends emergencies to a person first. Vapi, n8n, Google Calendar and Jobber, with test results and limits.">
+<link rel="canonical" href="https://saumyathecoder.github.io/ridgeline/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://saumyathecoder.github.io/ridgeline/">
+<meta property="og:title" content="Ridgeline AI Receptionist">
+<meta property="og:description" content="An AI receptionist that books the visit while the caller is still on the line. With test results and limits.">
+<meta property="og:image" content="https://saumyathecoder.github.io/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050a1f">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/skranji.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/case.css">
+</head>
+<body class="case">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="nav" data-tone="night">
+  <a class="nav-name" href="/">Saumya Joshi</a>
+  <nav aria-label="Main">
+    <a href="/#projects">Projects</a>
+    <a href="/#services">Services</a>
+    <a href="/#experience">Experience</a>
+    <a href="/#contact">Contact</a>
+  </nav>
+  <a class="nav-open" href="/#contact">Open for work</a>
+  <details class="nav-menu">
+    <summary aria-label="Menu"><span></span><span></span></summary>
+    <div>
+      <a href="/#projects">Projects</a>
+      <a href="/#services">Services</a>
+      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </details>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="case-top" data-tone="night">
+    <div class="wrap">
+      <h1>Ridgeline AI Receptionist</h1>
+      <p class="sub">A voice agent that answers the phone day and night, books the visit while the caller is still on the line, and sends emergencies to a person first. Built with Vapi and n8n for Ridgeline, a fictional home-services company.</p>
+      <p class="paused">📞 <a href="tel:+14702484815">+1 (470) 248-4815</a>: Riley still picks up and answers questions, but live booking is paused. Turns out a 24/7 back end needs a 24/7 subscription 😉 The 4-minute video shows the full booking flow.</p>
+
+      <div class="video is-call" id="video">
+        <a class="video-start" id="video-start" data-video="PuxePAtkLLk" data-title="Video: the Ridgeline AI receptionist, full booking flow" href="https://youtu.be/PuxePAtkLLk">
+          <span class="video-art" aria-hidden="true"><span>English</span><span class="art-bars"><i style="--h:6%"></i><i style="--h:12%"></i><i style="--h:26%"></i><i style="--h:34%"></i><i style="--h:49%"></i><i style="--h:13%"></i><i style="--h:39%"></i><i style="--h:55%"></i><i style="--h:49%"></i><i style="--h:57%"></i><i style="--h:20%"></i><i style="--h:68%"></i><i style="--h:67%"></i><i style="--h:36%"></i><i style="--h:25%"></i><i style="--h:18%"></i><i style="--h:51%"></i><i style="--h:42%"></i><i style="--h:16%"></i><i style="--h:13%"></i><i style="--h:13%"></i></span><span>Español</span></span>
+          <span class="btn btn-go btn-big"><span class="btn-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.2v13.6c0 .8.9 1.3 1.6.8l10-6.8c.6-.4.6-1.2 0-1.6l-10-6.8C8.9 3.9 8 4.4 8 5.2z"/></svg></span><span class="btn-label">Watch the full booking</span></span>
+        </a>
+      </div>
+      <p class="video-note">4 minutes 28 seconds. The video loads from YouTube only when you press play.</p>
+    </div>
+  </section>
+
+  <div class="case-body" data-tone="day" data-switch="72">
+
+    <section class="wrap">
+      <h2>The problem</h2>
+      <div class="prose">
+        <p>A small team can’t answer every call. People ring at night, at the weekend, or while everyone is busy with another customer. Some leave a voicemail. Others call the next company.</p>
+        <p>I wanted a receptionist that does more than take a message. It should find a free time, book it, and have everything written down before the caller hangs up. And it should know when to stop and get a person.</p>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><h3>Answer</h3><p>Riley, the AI receptionist, picks up at any hour. If the caller speaks Spanish, the rest of the call is in Spanish.</p></li>
+        <li><h3>Emergencies first</h3><p>If the call is an emergency, Riley gives the safety step, takes the name, number and address, and alerts the on-call person straight away.</p></li>
+        <li><h3>Take the details</h3><p>Name, number, address, the problem and how urgent it is, one question at a time. Riley reads the address back.</p></li>
+        <li><h3>Offer real times</h3><p>n8n checks Google Calendar during the call, and Riley offers two or three free 2-hour windows.</p></li>
+        <li><h3>Book it</h3><p>n8n checks that the window is still free and adds the visit. The caller gets a confirmation number. Then the client, the property and the request are created in Jobber.</p></li>
+        <li><h3>Report</h3><p>After the call, Gemini writes a summary and a score: was it a real job, was it booked, and if not, why? It goes to a Google Sheet and the owner’s inbox.</p></li>
+      </ol>
+    </section>
+
+    <section class="wrap">
+      <h2>Rules Riley follows</h2>
+      <dl class="fixes">
+        <div><dt>Never quotes a price</dt><dd>Callers are told they get an exact quote on site, before any work starts.</dd></div>
+        <div><dt>Never makes things up</dt><dd>Riley answers only from the company’s own information. For anything else, the office follows up.</dd></div>
+        <div><dt>Never takes card details</dt><dd>No card numbers or payment details over the phone.</dd></div>
+        <div><dt>Never promises a made-up time</dt><dd>Riley can only offer a time that the calendar check returned.</dd></div>
+      </dl>
+    </section>
+
+    <section class="wrap">
+      <h2>Architecture</h2>
+      <p class="sr" id="dg-t">Riley runs on Vapi. During the call Vapi asks n8n for one of three tools: check free times, book the visit, or flag an emergency. n8n checks and books in Google Calendar, then creates the client, property and request in Jobber after the caller is confirmed. An emergency sends an URGENT email to the on-call person. After the call, n8n uses Gemini to write a summary and a score, then sends the owner an email, adds a row to a Google Sheet and calls a webhook. If a step fails, Riley tells the caller the office will call back today to confirm.</p>
+      <div class="diagram-box">
+<svg class="diagram wide" viewBox="-2 -2 1084 456" role="img" aria-labelledby="dg-t"><defs><marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="d-head" d="M0 0L10 5L0 10z"/></marker><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="d-head-bad" d="M0 0L10 5L0 10z"/></marker></defs><g class="d-box "><rect x="0" y="40" width="232" height="142" rx="14"/><text class="d-t" x="18" y="72">Riley, on Vapi</text><text x="18" y="97">Answers in English or</text><text x="18" y="118">Spanish. Vapi runs the</text><text x="18" y="139">speech-to-text, the AI</text><text x="18" y="160">model and the voice.</text></g><g class="d-box "><rect x="424" y="40" width="232" height="142" rx="14"/><text class="d-t" x="442" y="72">n8n, during the call</text><text x="442" y="97">Three tools: check free</text><text x="442" y="118">times, book the visit, flag</text><text x="442" y="139">an emergency.</text></g><g class="d-box "><rect x="848" y="0" width="232" height="78" rx="14"/><text class="d-t" x="866" y="32">Google Calendar</text><text x="866" y="57">Free windows, new visit</text></g><g class="d-box "><rect x="848" y="100" width="232" height="78" rx="14"/><text class="d-t" x="866" y="132">Jobber</text><text x="866" y="157">Client, property, request</text></g><g class="d-box bad"><rect x="848" y="200" width="232" height="78" rx="14"/><text class="d-t" x="866" y="232">On-call person</text><text x="866" y="257">Gets an URGENT email</text></g><path class="d-line " d="M232 84H420" marker-end="url(#aw)"/><path class="d-line " d="M424 142H236" marker-end="url(#aw)"/><path class="d-line " d="M656 70H700V39H844" marker-end="url(#aw)"/><path class="d-line " d="M656 139H844" marker-end="url(#aw)"/><path class="d-line bad" d="M656 166H700V239H844" marker-end="url(#arw)"/><text class="d-l " x="328" y="72" text-anchor="middle">asks for a tool</text><text class="d-l " x="328" y="166" text-anchor="middle">gets the answer</text><text class="d-l " x="772" y="28" text-anchor="middle">check, then book</text><text class="d-l " x="772" y="108" text-anchor="middle">after the caller</text><text class="d-l " x="772" y="127" text-anchor="middle">is confirmed</text><text class="d-l bad" x="772" y="228" text-anchor="middle">emergency</text><g class="d-box bad"><rect x="0" y="330" width="232" height="120" rx="14"/><text class="d-t" x="18" y="362">If a step fails</text><text x="18" y="387">Riley tells the caller the</text><text x="18" y="408">office will call back today</text><text x="18" y="429">to confirm.</text></g><g class="d-box "><rect x="424" y="330" width="232" height="120" rx="14"/><text class="d-t" x="442" y="362">n8n, after the call</text><text x="442" y="387">Gemini writes a summary</text><text x="442" y="408">and scores the call.</text></g><g class="d-box "><rect x="848" y="330" width="232" height="120" rx="14"/><text class="d-t" x="866" y="362">The owner</text><text x="866" y="387">A summary email, a row</text><text x="866" y="408">in the Google Sheet and</text><text x="866" y="429">a webhook.</text></g><path class="d-line bad" d="M116 182V326" marker-end="url(#arw)"/><path class="d-line " d="M540 182V326" marker-end="url(#aw)"/><path class="d-line " d="M656 390H844" marker-end="url(#aw)"/><text class="d-l bad" x="128" y="262" text-anchor="start">error or timeout</text><text class="d-l " x="552" y="262" text-anchor="start">the call ends</text><text class="d-l " x="750" y="378" text-anchor="middle">report</text></svg>
+<svg class="diagram tall" viewBox="-2 0 334 1184" aria-hidden="true"><defs><marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="d-head" d="M0 0L10 5L0 10z"/></marker><marker id="art" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="d-head-bad" d="M0 0L10 5L0 10z"/></marker></defs><g class="d-box "><rect x="0" y="2" width="330" height="100" rx="14"/><text class="d-t" x="18" y="34">Riley, on Vapi</text><text x="18" y="59">Answers in English or Spanish. Runs</text><text x="18" y="80">speech-to-text, AI model and voice.</text></g><g class="d-box "><rect x="0" y="186" width="330" height="100" rx="14"/><text class="d-t" x="18" y="218">n8n, during the call</text><text x="18" y="243">Three tools: check free times, book</text><text x="18" y="264">the visit, flag an emergency.</text></g><g class="d-box "><rect x="0" y="346" width="330" height="78" rx="14"/><text class="d-t" x="18" y="378">Google Calendar</text><text x="18" y="403">Free windows, new visit</text></g><g class="d-box "><rect x="0" y="484" width="330" height="78" rx="14"/><text class="d-t" x="18" y="516">Jobber</text><text x="18" y="541">Client, property and request</text></g><g class="d-box "><rect x="0" y="622" width="330" height="100" rx="14"/><text class="d-t" x="18" y="654">n8n, after the call</text><text x="18" y="679">Gemini writes a summary and scores</text><text x="18" y="700">the call.</text></g><g class="d-box "><rect x="0" y="782" width="330" height="100" rx="14"/><text class="d-t" x="18" y="814">The owner</text><text x="18" y="839">A summary email, a row in the Google</text><text x="18" y="860">Sheet and a webhook.</text></g><path class="d-line " d="M70 102V182" marker-end="url(#at)"/><path class="d-line " d="M262 186V106" marker-end="url(#at)"/><path class="d-line " d="M165 286V342" marker-end="url(#at)"/><path class="d-line " d="M165 424V480" marker-end="url(#at)"/><path class="d-line " d="M165 562V618" marker-end="url(#at)"/><path class="d-line " d="M165 722V778" marker-end="url(#at)"/><text class="d-l " x="82" y="138" text-anchor="start">asks for</text><text class="d-l " x="82" y="157" text-anchor="start">a tool</text><text class="d-l " x="252" y="138" text-anchor="end">gets the</text><text class="d-l " x="252" y="157" text-anchor="end">answer</text><text class="d-l " x="177" y="319" text-anchor="start">check, then book</text><text class="d-l " x="177" y="457" text-anchor="start">caller is confirmed</text><text class="d-l " x="177" y="595" text-anchor="start">the call ends</text><text class="d-l " x="177" y="755" text-anchor="start">report</text><text class="d-l bad" x="0" y="930" text-anchor="start">In an emergency</text><g class="d-box bad"><rect x="0" y="944" width="330" height="78" rx="14"/><text class="d-t" x="18" y="976">On-call person</text><text x="18" y="1001">Gets an URGENT email</text></g><text class="d-l bad" x="0" y="1066" text-anchor="start">If a step fails</text><g class="d-box bad"><rect x="0" y="1080" width="330" height="100" rx="14"/><text class="d-t" x="18" y="1112">Riley keeps talking</text><text x="18" y="1137">Tells the caller the office will call</text><text x="18" y="1158">back today to confirm.</text></g></svg>
+      </div>
+      <div class="prose">
+        <p>n8n runs 8 workflows: the three tools, the after-call report, a call-back for web leads, a stand-in for the client’s own webhook, an alert that emails me if a workflow breaks, and a one-click Google Sheet setup. The <a href="https://github.com/Saumyathecoder/ridgeline-ai-receptionist-demo">code and setup guide are on GitHub</a>.</p>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <h2>Test results</h2>
+      <p class="sub">I ran these in December 2026 with made-up callers, while the back end was on.</p>
+      <table class="tests">
+        <thead><tr><th scope="col">Test</th><th scope="col">What I did</th><th scope="col">What happened</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">English booking</th><td data-l="What I did">Asked for a visit by voice, and asked what it would cost</td><td data-l="What happened">The visit was booked, and Riley gave no price</td><td><span class="pass">Passed</span></td></tr>
+          <tr><th scope="row">Spanish call</th><td data-l="What I did">Spoke to Riley in Spanish</td><td data-l="What happened">The call was handled and logged as Spanish</td><td><span class="pass">Passed</span></td></tr>
+          <tr><th scope="row">Emergency</th><td data-l="What I did">Reported an emergency by voice</td><td data-l="What happened">The URGENT email arrived</td><td><span class="pass">Passed</span></td></tr>
+          <tr><th scope="row">Jobber</th><td data-l="What I did">Booked a visit and opened Jobber</td><td data-l="What happened">The request was there, with the property and the visit in the booked window</td><td><span class="pass">Passed</span></td></tr>
+          <tr><th scope="row">After moving n8n</th><td data-l="What I did">Moved n8n from my laptop to n8n Cloud, then ran a booking and an emergency again</td><td data-l="What happened">Gmail, the Sheet, the calendar and Jobber all worked</td><td><span class="pass">Passed</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="wrap">
+      <h2>What it looked like</h2>
+      <p class="sub">One booking from the video, from the call to the owner’s inbox.</p>
+      <div class="shots story">
+        <figure class="tall"><img src="/img/ridge-call.webp" width="490" height="394" loading="lazy" alt="Call transcript: Riley checks availability, offers Monday 8 to 10 AM, 10 AM to noon, or Tuesday 8 to 10 AM. The caller takes the first one. Riley books it and reads out the confirmation number 4 9 8 5"><figcaption>The live transcript in Vapi. The two boxes are the calendar check and the booking.</figcaption></figure>
+        <figure><img src="/img/ridge-calendar.webp" width="588" height="294" loading="lazy" alt="Google Calendar on Monday 21 December with the new visit for Sam Carter from 8 to 10 AM"><figcaption>The visit in Google Calendar, in the window the caller picked.</figcaption></figure>
+        <figure><img src="/img/ridge-jobber.webp" width="634" height="242" loading="lazy" alt="Jobber request: booked by the AI receptionist, confirmation RPA-4985, scheduled for Dec 21, 2026 at 8:00 AM"><figcaption>The same visit in Jobber, with the same confirmation number.</figcaption></figure>
+        <figure class="long" style="--tall: 215px"><div class="long-view" tabindex="0" role="region" aria-label="Summary email, scrolls sideways on small screens"><img src="/img/ridge-email.webp" width="930" height="238" loading="lazy" alt="Email: Call summary, Sam Carter, BOOKED. A short summary of the call, then real job yes, booked yes, emergency no"></div><figcaption>The owner’s email after the call: what happened, whether it was a real job, and whether it was booked.</figcaption></figure>
+        <figure class="long"><div class="long-view" tabindex="0" role="region" aria-label="Booking workflow, scrolls sideways on small screens"><img src="/img/ridge-booking-flow.webp" width="1825" height="220" loading="lazy" alt="n8n workflow: read the request, check the window is still free, create the calendar event, reply to the caller, then create the client, property and request in Jobber"></div><figcaption>The booking workflow in n8n. The caller gets the reply first, then Jobber is updated. <a href="/img/ridge-booking-flow.webp">Open it full size</a></figcaption></figure>
+        <figure class="long"><div class="long-view" tabindex="0" role="region" aria-label="After-call workflow, scrolls sideways on small screens"><img src="/img/ridge-report-flow.webp" width="1087" height="130" loading="lazy" alt="n8n workflow: receive the end-of-call report, extract the facts, let Gemini summarize and score the call, add a row to the sheet, email the owner"></div><figcaption>The start of the after-call workflow: Gemini’s summary and score, the Sheet row and the owner’s email.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <h2>Problems I found and fixed</h2>
+      <dl class="fixes">
+        <div><dt>The address disappeared</dt><dd>Jobber accepted a new client with an address and silently ignored the address. The workflow now adds the property in its own step and links it to the request.</dd></div>
+        <div><dt>A request Jobber refused</dt><dd>In the first real run the client was created but the request was rejected, because of one field its API doesn’t have. I removed the field and ran it again.</dd></div>
+        <div><dt>A street name left out</dt><dd>On a test call Riley skipped the street name when reading the address back. Now Riley reads the full address, asks again if a part is unclear, and says the confirmation number digit by digit.</dd></div>
+        <div><dt>A busy AI model</dt><dd>Gemini’s free tier is sometimes too busy to answer. The summary step now tries again.</dd></div>
+      </dl>
+    </section>
+
+    <section class="wrap">
+      <h2>Limits, and what production would need</h2>
+      <div class="limits">
+        <div><h3>Paused now</h3><ul>
+          <li>Live booking is off. Riley answers questions, but the calendar, Jobber and email steps shown here ran in December 2026.</li>
+        </ul></div>
+        <div><h3>Built, but only run in test mode</h3><ul>
+          <li>Missed-call text-back. Texting US customers needs a paid, registered Twilio number, so the demo only logs the message.</li>
+          <li>A call-back within 60 seconds for web leads who gave consent. It needs a number that can call out, and the demo’s free number can’t.</li>
+        </ul></div>
+        <div><h3>Emergencies</h3><ul>
+          <li>The alert is an email. In production, Riley should also transfer the call to the on-call phone, with the email as a backup.</li>
+        </ul></div>
+        <div><h3>Accounts</h3><ul>
+          <li>Jobber was a developer test account, not a real company’s.</li>
+          <li>The demo ran on free tiers and trials. Daily use needs paid plans for the phone line, the AI model and n8n.</li>
+        </ul></div>
+      </div>
+    </section>
+
+    <section class="wrap case-end">
+      <h2>Want your phone answered at 2 a.m.?</h2>
+      <p class="sub">It works for any business that takes calls. Happy to start with one small paid task.</p>
+      <a class="btn btn-go btn-big" href="mailto:saumyajoshi.work8@gmail.com"><span class="btn-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3.5 6.5h17v12h-17zM4 7l8 6.5L20 7"/></svg></span><span class="btn-label">Email me</span></a>
+      <p class="contact-links"><a href="/#projects">All projects</a> <a href="/intake-agent/">Next: AI Intake Agent</a></p>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <p>Saumya Joshi, India. Ridgeline is a fictional company, made up for this demo.</p>
+</footer>
+
+<script src="/js/nav.js" defer></script>
+<script src="/js/case.js" defer></script>
+</body>
+</html>

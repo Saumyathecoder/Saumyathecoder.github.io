@@ -6,8 +6,8 @@
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
     var f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/ITYyuj_2JVQ?autoplay=1&rel=0';
-    f.title = 'Video: the AI intake agent, full flow';
+    f.src = 'https://www.youtube-nocookie.com/embed/' + start.dataset.video + '?autoplay=1&rel=0';
+    f.title = start.dataset.title;
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.referrerPolicy = 'strict-origin-when-cross-origin';
     f.allowFullscreen = true;
