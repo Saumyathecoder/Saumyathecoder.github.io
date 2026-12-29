@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Saumya Joshi, AI Automation Developer</title>
+<meta name="description" content="I build AI phone receptionists, AI agents with reliable back ends, and n8n automations. Two complete demos, with videos and test results. Available for freelance and contract work.">
+<link rel="canonical" href="https://saumyathecoder.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://saumyathecoder.github.io/">
+<meta property="og:title" content="Saumya Joshi, AI Automation Developer">
+<meta property="og:description" content="Voice agents, AI agents and n8n automations. I build the part of a business that picks up at 2 a.m.">
+<meta property="og:image" content="https://saumyathecoder.github.io/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050a1f">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/hedvig-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/hedvig-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css">
+<script>
+/* Decide about the intro before the first paint: once per visitor, never with reduced motion or a deep link. */
+(function (d) {
+  d.classList.add('js');
+  var seen = false;
+  try { seen = localStorage.getItem('answered') === '1'; } catch (e) {}
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!seen && !calm && !location.hash) d.classList.add('ringing');
+})(document.documentElement);
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- INTRO: a phone rings in the dark. Hidden unless the script above asks for it. -->
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title" tabindex="-1" hidden>
+  <div class="phone" id="phone">
+    <span class="ripple"></span><span class="ripple"></span>
+    <div class="phone-body">
+      <div class="phone-screen">
+        <p class="phone-time">2:07</p>
+        <div class="phone-who">
+          <p class="phone-name" id="phone-name">Unknown caller</p>
+          <p class="phone-place" id="phone-place">Incoming call</p>
+        </div>
+        <div class="phone-actions">
+          <button type="button" class="call-btn call-no" id="intro-skip"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg><span>Skip intro</span></button>
+          <button type="button" class="call-btn call-yes" id="intro-answer"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg><span>Answer</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="intro-line" id="intro-title">It’s 2:07 a.m. and somebody needs a plumber.</p>
+</div>
+
+<svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3.5 6.5h17v12h-17zM4 7l8 6.5L20 7"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></symbol>
+  <symbol id="street" viewBox="0 0 1600 324" preserveAspectRatio="xMidYMax slice"><path class="s-far" d="M-20 300V230L40.0 184L100 230V300Z"/><path class="s-far" d="M118 300V204L163.0 170L208 204V300Z"/><path class="s-far" d="M250 300V222L320.0 166L390 222V300Z"/><path class="s-far" d="M420 300V196L470.0 158L520 196V300Z"/><path class="s-far" d="M560 300V230L635.0 172L710 230V300Z"/><path class="s-far" d="M730 300V202L778.0 166L826 202V300Z"/><path class="s-far" d="M860 300V216L925.0 162L990 216V300Z"/><path class="s-far" d="M1010 300V192L1065.0 152L1120 192V300Z"/><path class="s-far" d="M1150 300V226L1220.0 170L1290 226V300Z"/><path class="s-far" d="M1310 300V200L1360.0 162L1410 200V300Z"/><path class="s-far" d="M1430 300V220L1505.0 162L1580 220V300Z"/><rect class="s-trunk" x="17" y="242" width="6" height="58"/><circle class="s-tree" cx="20" cy="228.4" r="34"/><circle class="s-tree" cx="-1.08" cy="248.12" r="23.12"/><circle class="s-tree" cx="41.76" cy="246.08" r="24.48"/><rect class="s-roof" x="150" y="158" width="16" height="34"/><rect class="s-roof" x="147" y="154" width="22" height="6"/><rect class="s-wall" x="60" y="204" width="150" height="96"/><path class="s-roof" d="M48 206L135.0 140L222 206Z"/><rect class="s-trim" x="81.5" y="219.5" width="27" height="33"/><rect class="s-win" x="84" y="222" width="22" height="28"/><rect class="s-trim" x="94" y="222" width="2" height="28"/><rect class="s-trim" x="84" y="235" width="22" height="2"/><rect class="s-trim" x="79" y="252" width="32" height="3"/><rect class="s-trim" x="161.5" y="219.5" width="27" height="33"/><rect class="s-win" x="164" y="222" width="22" height="28"/><rect class="s-trim" x="174" y="222" width="2" height="28"/><rect class="s-trim" x="164" y="235" width="22" height="2"/><rect class="s-trim" x="159" y="252" width="32" height="3"/><rect class="s-trim" x="119" y="251" width="30" height="49"/><rect class="s-door" x="122" y="254" width="24" height="46"/><circle class="s-trim" cx="141" cy="277.0" r="1.8"/><rect class="s-trim" x="121.5" y="169.5" width="27" height="23"/><rect class="s-win" x="124" y="172" width="22" height="18"/><rect class="s-trim" x="134" y="172" width="2" height="18"/><rect class="s-trim" x="124" y="180" width="22" height="2"/><rect class="s-trim" x="119" y="192" width="32" height="3"/><rect class="s-wall2" x="250" y="226" width="190" height="74"/><path class="s-roof" d="M238 228L288 184H402L452 228Z"/><rect class="s-trim" x="269.5" y="239.5" width="45" height="35"/><rect class="s-win" x="272" y="242" width="40" height="30"/><rect class="s-trim" x="291" y="242" width="2" height="30"/><rect class="s-trim" x="272" y="256" width="40" height="2"/><rect class="s-trim" x="267" y="274" width="50" height="3"/><rect class="s-trim" x="327" y="251" width="30" height="49"/><rect class="s-door" x="330" y="254" width="24" height="46"/><circle class="s-trim" cx="349" cy="277.0" r="1.8"/><rect class="s-trim" x="377.5" y="239.5" width="41" height="35"/><rect class="s-win" x="380" y="242" width="36" height="30"/><rect class="s-trim" x="397" y="242" width="2" height="30"/><rect class="s-trim" x="380" y="256" width="36" height="2"/><rect class="s-trim" x="375" y="274" width="46" height="3"/><rect class="s-trunk" x="475" y="246" width="6" height="54"/><circle class="s-tree" cx="478" cy="234" r="30"/><circle class="s-tree" cx="459.4" cy="251.4" r="20.4"/><circle class="s-tree" cx="497.2" cy="249.6" r="21.6"/><rect class="s-roof" x="664" y="110" width="16" height="34"/><rect class="s-roof" x="661" y="106" width="22" height="6"/><rect class="s-wall3" x="520" y="162" width="190" height="138"/><path class="s-roof" d="M508 164L615.0 92L722 164Z"/><rect class="s-trim" x="543.5" y="177.5" width="27" height="33"/><rect class="s-win" x="546" y="180" width="22" height="28"/><rect class="s-trim" x="556" y="180" width="2" height="28"/><rect class="s-trim" x="546" y="193" width="22" height="2"/><rect class="s-trim" x="541" y="210" width="32" height="3"/><rect class="s-trim" x="601.5" y="177.5" width="27" height="33"/><rect class="s-lit" x="604" y="180" width="22" height="28"/><rect class="s-trim" x="614" y="180" width="2" height="28"/><rect class="s-trim" x="604" y="193" width="22" height="2"/><rect class="s-trim" x="599" y="210" width="32" height="3"/><rect class="s-trim" x="659.5" y="177.5" width="27" height="33"/><rect class="s-win" x="662" y="180" width="22" height="28"/><rect class="s-trim" x="672" y="180" width="2" height="28"/><rect class="s-trim" x="662" y="193" width="22" height="2"/><rect class="s-trim" x="657" y="210" width="32" height="3"/><rect class="s-trim" x="543.5" y="235.5" width="27" height="33"/><rect class="s-win" x="546" y="238" width="22" height="28"/><rect class="s-trim" x="556" y="238" width="2" height="28"/><rect class="s-trim" x="546" y="251" width="22" height="2"/><rect class="s-trim" x="541" y="268" width="32" height="3"/><rect class="s-trim" x="659.5" y="235.5" width="27" height="33"/><rect class="s-win" x="662" y="238" width="22" height="28"/><rect class="s-trim" x="672" y="238" width="2" height="28"/><rect class="s-trim" x="662" y="251" width="22" height="2"/><rect class="s-trim" x="657" y="268" width="32" height="3"/><rect class="s-trim" x="600" y="247" width="32" height="53"/><rect class="s-door" x="603" y="250" width="26" height="50"/><circle class="s-trim" cx="624" cy="275.0" r="1.8"/><path class="s-roof" d="M588 244L616 226L644 244Z"/><rect class="s-trim" x="556" y="208" width="118" height="0.01"/><g class="s-van"><path class="s-vbody" d="M742 286V240Q742 232 750 232H826Q832 232 836 238L852 260L868 265Q874 267 874 274V286Z"/><path class="s-vglass" d="M812 240H826L841 260H812Z"/><rect class="s-vline" x="742" y="266" width="132" height="5"/><path class="s-vline" d="M770 242q-9 10 -9 15a9 9 0 0 0 18 0q0 -5 -9 -15Z"/><circle class="s-tyre" cx="768" cy="287" r="13"/><circle class="s-hub" cx="768" cy="287" r="5.5"/><circle class="s-tyre" cx="846" cy="287" r="13"/><circle class="s-hub" cx="846" cy="287" r="5.5"/></g><rect class="s-trunk" x="913" y="238" width="6" height="62"/><circle class="s-tree" cx="916" cy="223.6" r="36"/><circle class="s-tree" cx="893.68" cy="244.48" r="24.48"/><circle class="s-tree" cx="939.04" cy="242.32" r="25.92"/><rect class="s-wall" x="966" y="188" width="176" height="112"/><path class="s-roof" d="M954 190L1001.2 144H1106.8L1154 190Z"/><rect class="s-trim" x="985.5" y="201.5" width="27" height="33"/><rect class="s-win" x="988" y="204" width="22" height="28"/><rect class="s-trim" x="998" y="204" width="2" height="28"/><rect class="s-trim" x="988" y="217" width="22" height="2"/><rect class="s-trim" x="983" y="234" width="32" height="3"/><rect class="s-trim" x="1039.5" y="201.5" width="27" height="33"/><rect class="s-win" x="1042" y="204" width="22" height="28"/><rect class="s-trim" x="1052" y="204" width="2" height="28"/><rect class="s-trim" x="1042" y="217" width="22" height="2"/><rect class="s-trim" x="1037" y="234" width="32" height="3"/><rect class="s-trim" x="1093.5" y="201.5" width="27" height="33"/><rect class="s-win" x="1096" y="204" width="22" height="28"/><rect class="s-trim" x="1106" y="204" width="2" height="28"/><rect class="s-trim" x="1096" y="217" width="22" height="2"/><rect class="s-trim" x="1091" y="234" width="32" height="3"/><rect class="s-trim" x="985.5" y="251.5" width="29" height="31"/><rect class="s-win" x="988" y="254" width="24" height="26"/><rect class="s-trim" x="999" y="254" width="2" height="26"/><rect class="s-trim" x="988" y="266" width="24" height="2"/><rect class="s-trim" x="983" y="282" width="34" height="3"/><rect class="s-trim" x="1037" y="251" width="30" height="49"/><rect class="s-door" x="1040" y="254" width="24" height="46"/><circle class="s-trim" cx="1059" cy="277.0" r="1.8"/><rect class="s-trim" x="1093.5" y="251.5" width="29" height="31"/><rect class="s-win" x="1096" y="254" width="24" height="26"/><rect class="s-trim" x="1107" y="254" width="2" height="26"/><rect class="s-trim" x="1096" y="266" width="24" height="2"/><rect class="s-trim" x="1091" y="282" width="34" height="3"/><rect class="s-wall3" x="1186" y="218" width="150" height="82"/><path class="s-roof" d="M1174 220L1261.0 158L1348 220Z"/><rect class="s-trim" x="1203.5" y="233.5" width="27" height="33"/><rect class="s-win" x="1206" y="236" width="22" height="28"/><rect class="s-trim" x="1216" y="236" width="2" height="28"/><rect class="s-trim" x="1206" y="249" width="22" height="2"/><rect class="s-trim" x="1201" y="266" width="32" height="3"/><rect class="s-trim" x="1247" y="251" width="30" height="49"/><rect class="s-door" x="1250" y="254" width="24" height="46"/><circle class="s-trim" cx="1269" cy="277.0" r="1.8"/><rect class="s-trim" x="1289.5" y="233.5" width="27" height="33"/><rect class="s-win" x="1292" y="236" width="22" height="28"/><rect class="s-trim" x="1302" y="236" width="2" height="28"/><rect class="s-trim" x="1292" y="249" width="22" height="2"/><rect class="s-trim" x="1287" y="266" width="32" height="3"/><rect class="s-trim" x="1247.5" y="189.5" width="27" height="23"/><rect class="s-win" x="1250" y="192" width="22" height="18"/><rect class="s-trim" x="1260" y="192" width="2" height="18"/><rect class="s-trim" x="1250" y="200" width="22" height="2"/><rect class="s-trim" x="1245" y="212" width="32" height="3"/><rect class="s-trunk" x="1373" y="250" width="6" height="50"/><circle class="s-tree" cx="1376" cy="238" r="30"/><circle class="s-tree" cx="1357.4" cy="255.4" r="20.4"/><circle class="s-tree" cx="1395.2" cy="253.6" r="21.6"/><rect class="s-roof" x="1540" y="152" width="16" height="34"/><rect class="s-roof" x="1537" y="148" width="22" height="6"/><rect class="s-wall" x="1420" y="196" width="170" height="104"/><path class="s-roof" d="M1408 198L1505.0 130L1602 198Z"/><rect class="s-trim" x="1441.5" y="211.5" width="27" height="33"/><rect class="s-win" x="1444" y="214" width="22" height="28"/><rect class="s-trim" x="1454" y="214" width="2" height="28"/><rect class="s-trim" x="1444" y="227" width="22" height="2"/><rect class="s-trim" x="1439" y="244" width="32" height="3"/><rect class="s-trim" x="1533.5" y="211.5" width="27" height="33"/><rect class="s-win" x="1536" y="214" width="22" height="28"/><rect class="s-trim" x="1546" y="214" width="2" height="28"/><rect class="s-trim" x="1536" y="227" width="22" height="2"/><rect class="s-trim" x="1531" y="244" width="32" height="3"/><rect class="s-trim" x="1487" y="251" width="30" height="49"/><rect class="s-door" x="1490" y="254" width="24" height="46"/><circle class="s-trim" cx="1509" cy="277.0" r="1.8"/><rect class="s-trim" x="1491.5" y="159.5" width="27" height="25"/><rect class="s-win" x="1494" y="162" width="22" height="20"/><rect class="s-trim" x="1504" y="162" width="2" height="20"/><rect class="s-trim" x="1494" y="171" width="22" height="2"/><rect class="s-trim" x="1489" y="184" width="32" height="3"/><rect class="s-pole" x="229" y="86" width="6" height="214"/><rect class="s-pole" x="206" y="96" width="52" height="5"/><rect class="s-pole" x="208.5" y="90" width="3" height="7"/><rect class="s-pole" x="220.5" y="90" width="3" height="7"/><rect class="s-pole" x="240.5" y="90" width="3" height="7"/><rect class="s-pole" x="252.5" y="90" width="3" height="7"/><rect class="s-pole" x="933" y="86" width="6" height="214"/><rect class="s-pole" x="910" y="96" width="52" height="5"/><rect class="s-pole" x="912.5" y="90" width="3" height="7"/><rect class="s-pole" x="924.5" y="90" width="3" height="7"/><rect class="s-pole" x="944.5" y="90" width="3" height="7"/><rect class="s-pole" x="956.5" y="90" width="3" height="7"/><rect class="s-pole" x="1397" y="86" width="6" height="214"/><rect class="s-pole" x="1374" y="96" width="52" height="5"/><rect class="s-pole" x="1376.5" y="90" width="3" height="7"/><rect class="s-pole" x="1388.5" y="90" width="3" height="7"/><rect class="s-pole" x="1408.5" y="90" width="3" height="7"/><rect class="s-pole" x="1420.5" y="90" width="3" height="7"/><path class="s-wire" d="M-492 90Q-141 148 210 90"/><path class="s-wire" d="M210 90Q562 148 914 90"/><path class="s-wire" d="M914 90Q1146 134 1378 90"/><path class="s-wire" d="M1378 90Q1678 148 1978 90"/><path class="s-wire" d="M-448 90Q-97 140 254 90"/><path class="s-wire" d="M254 90Q606 140 958 90"/><path class="s-wire" d="M958 90Q1190 126 1422 90"/><path class="s-wire" d="M1422 90Q1722 140 2022 90"/><rect class="s-ground" x="-10" y="300" width="1620" height="24"/></symbol>
+</svg>
+
+<header class="nav" id="nav" data-tone="night">
+  <a class="nav-name" href="/">Saumya Joshi</a>
+  <nav aria-label="Main">
+    <a href="#projects">Projects</a>
+    <a href="#services">Services</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <p class="nav-place">India<span id="india-time"></span></p>
+  <details class="nav-menu">
+    <summary aria-label="Menu"><span></span><span></span></summary>
+    <div>
+      <a href="#projects">Projects</a>
+      <a href="#services">Services</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </details>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <section class="hero" id="top" data-tone="night" data-clock="127">
+    <canvas class="hero-voice" id="voice" aria-hidden="true"></canvas>
+    <div class="hero-text">
+      <h1>Saumya Joshi</h1>
+      <p class="hero-role">AI Automation Developer · voice agents, AI agents, n8n automations</p>
+      <p class="hero-line">I build the part of a business that picks up at 2 a.m.</p>
+      <div class="actions">
+        <a class="btn btn-go" href="#projects"><span class="btn-icon"><svg aria-hidden="true"><use href="#i-down"/></svg></span><span class="btn-label">See projects</span></a>
+        <a class="btn" href="mailto:saumyajoshi.work8@gmail.com"><span class="btn-icon"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><span class="btn-label">Email me</span></a>
+      </div>
+    </div>
+    <svg class="street street-night" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMax slice" viewBox="0 0 1600 324"><use href="#street"/></svg>
+  </section>
+
+  <section class="call" id="call" data-tone="night" data-clock="128" data-clock-end="131">
+    <div class="call-stage">
+      <div class="call-head">
+        <h2>What happens when it picks up</h2>
+        <p>An example call, written to match how my Ridgeline demo behaves. Ridgeline Plumbing &amp; Air is a fictional company, and live booking is paused right now.</p>
+      </div>
+
+      <div class="call-main">
+        <div class="wave" id="wave" aria-hidden="true"></div>
+        <div class="talk" id="talk">
+          <ol class="talk-list" id="talk-list">
+            <li class="say riley" data-step="1"><b>Riley, the AI receptionist</b><p>Thanks for calling Ridgeline Plumbing and Air. This is Riley. How can I help?</p></li>
+            <li class="say caller" data-step="2"><b>Caller</b><p>Hi, sorry, I know it’s late. We’ve got no hot water, and there’s a newborn in the house.</p></li>
+            <li class="say riley" data-step="3"><b>Riley</b><p>No need to be sorry. Let’s get you on the schedule. What’s your name, and where are you?</p></li>
+            <li class="say caller" data-step="4"><b>Caller</b><p>Dana Brooks. We’re on Maple Street, in Decatur.</p></li>
+            <li class="say riley" data-step="5"><b>Riley</b><p>One moment while I check the schedule. I can have a technician there today between 8 and 10 AM, or between 10 and noon.</p></li>
+            <li class="say caller" data-step="6"><b>Caller</b><p>Eight to ten, please. What will it cost?</p></li>
+            <li class="say riley" data-step="7"><b>Riley</b><p>A technician gives an exact quote on site, before any work starts, so there are no surprises. You’re booked for 8 to 10.</p></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="call-side">
+        <div class="day" role="img" aria-label="The morning schedule, with the new visit booked from 8 to 10 AM">
+          <p class="day-title">This morning</p>
+          <div class="day-grid">
+            <span>8 AM</span><span>9 AM</span><span>10 AM</span><span>11 AM</span><span>Noon</span>
+            <div class="day-job" data-step="7"><b>No hot water</b>Dana Brooks, Decatur</div>
+          </div>
+        </div>
+        <ul class="log">
+          <li data-step="5">Free windows checked in Google Calendar</li>
+          <li data-step="7">Visit added to the calendar</li>
+          <li data-step="8">Client and request created in Jobber</li>
+          <li data-step="8">Call summary and score emailed to the owner</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects" id="projects" data-tone="night" data-clock="215">
+    <div class="wrap">
+      <h2>Selected work</h2>
+      <p class="sub">Two complete demos for made-up businesses. The builds and the test results are real.</p>
+
+      <div class="cards">
+
+        <article class="card" data-from="left">
+          <div class="card-art art-call" aria-hidden="true">
+            <span class="art-lang">English</span>
+            <div class="art-bars"></div>
+            <span class="art-lang">Español</span>
+          </div>
+          <div class="card-body">
+            <div class="card-head">
+              <h3>Ridgeline AI Receptionist</h3>
+              <p class="card-kind">Voice agent for a fictional plumbing and HVAC business</p>
+            </div>
+            <ul>
+              <li>Answers in English and Spanish, and takes the details one question at a time</li>
+              <li>Offers 2-hour windows and books the one the caller picks</li>
+              <li>Creates the client and the request in Jobber</li>
+              <li>Sends emergencies to the on-call technician first</li>
+              <li>Emails the owner a summary and a score for every call</li>
+            </ul>
+            <p class="card-stack">Vapi, n8n (8 workflows), Gemini, Google Calendar, Sheets and Gmail, Jobber GraphQL</p>
+            <p class="card-note">📞 <a href="tel:+14702484815">+1 (470) 248-4815</a>: Riley still picks up and answers questions, but live booking is paused. Turns out a 24/7 back end needs a 24/7 subscription 😉 The 4-minute video shows the full booking flow.</p>
+            <p class="card-links">
+              <a class="main-link" href="https://saumyathecoder.github.io/ridgeline-ai-receptionist-demo/">Read the case study</a>
+              <a href="https://youtu.be/PuxePAtkLLk">Watch the video</a>
+              <a href="https://github.com/Saumyathecoder/ridgeline-ai-receptionist-demo">See the code</a>
+            </p>
+          </div>
+        </article>
+
+        <article class="card" data-from="right">
+          <div class="card-art art-intake" aria-hidden="true">
+            <div class="art-req"><i></i><i></i><i></i></div>
+            <div class="art-gate"></div>
+            <div class="art-sheet"><b>Request ID</b><span>edef307a</span><span>e7eb101c</span><span>a329a60f</span></div>
+            <p class="art-msg"><span>Saved and checked</span><span>Already received</span></p>
+          </div>
+          <div class="card-body">
+            <div class="card-head">
+              <h3>AI Intake Agent &amp; Reliable Request Pipeline</h3>
+              <p class="card-kind">AI agent for a fictional cleaning business, built on Agentplace</p>
+            </div>
+            <ul>
+              <li>Collects and confirms a request, then sends it with a request ID to an n8n webhook protected by a secret header</li>
+              <li>Ignores duplicates, and reads each save back before it says “received”</li>
+              <li>Tries a storage error 3 times, then sends an alert</li>
+              <li>Passed 12 scripted checks, plus live tests: success, repeat, a real storage outage and recovery, and n8n offline</li>
+              <li>14 production limits documented</li>
+            </ul>
+            <p class="card-stack">Agentplace, n8n, Google Sheets, Gmail, Python test script</p>
+            <p class="card-note">Live demo paused: the agent ran on a trial. The video shows the full flow.</p>
+            <p class="card-links">
+              <a class="main-link" href="/intake-agent/">Read the case study</a>
+              <a href="https://youtu.be/ITYyuj_2JVQ">Watch the video</a>
+            </p>
+          </div>
+        </article>
+
+        <!-- THIRD PROJECT: copy one <article class="card"> block and paste it here.
+             With three cards the grid becomes three equal columns on wide screens. -->
+
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services" data-tone="night" data-clock="300">
+    <div class="wrap">
+      <h2>What I can build for you</h2>
+      <dl class="offer">
+        <div><dt>AI phone receptionists</dt><dd>They answer day and night, take the details, book the visit and hand emergencies to a person.</dd></div>
+        <div><dt>AI agents with reliable back ends</dt><dd>No lost or duplicate requests. Every save is checked before anyone hears “received”, and a failure raises an alert.</dd></div>
+        <div><dt>n8n automations and API integrations</dt><dd>CRMs, Google Workspace, Jobber and other tools, connected so nobody has to copy data by hand.</dd></div>
+      </dl>
+      <div class="offer-end">
+        <p>Happy to start with one small paid task.</p>
+        <a class="btn btn-go" href="mailto:saumyajoshi.work8@gmail.com"><span class="btn-icon"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><span class="btn-label">Email me</span></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="dawn" id="dawn" data-tone="night" data-clock="385" aria-hidden="true"><div class="sun" id="sun"></div></div>
+
+  <section class="experience" id="experience" data-tone="day" data-clock="420">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <ol class="jobs">
+        <li>
+          <div><h3>SDE Intern, Integ</h3><p class="when">Dec 2026 to present</p></div>
+          <p>Full-stack work on an enterprise app for the energy sector in React, Java and Oracle: approval workflows, and real-time updates with Socket.IO and RabbitMQ.</p>
+        </li>
+        <li>
+          <div><h3>AI Intern, IntelGrader</h3><p class="when">Dec 2025 to Mar 2026</p></div>
+          <p>AI pipelines that automated the evaluation of 150+ assignments. Cut inference latency by 30%.</p>
+        </li>
+        <li>
+          <div><h3>Computer Science, IIIT Vadodara</h3><p class="when">Final year, class of 2027</p></div>
+          <p>I’m based in India and take freelance and contract work alongside my final year.</p>
+        </li>
+      </ol>
+      <a class="btn" href="/resume.pdf" download><span class="btn-icon"><svg aria-hidden="true"><use href="#i-file"/></svg></span><span class="btn-label">Download resume</span></a>
+    </div>
+  </section>
+
+  <section class="skills" id="skills" data-tone="day" data-clock="450">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <dl>
+        <div><dt>Automation &amp; Voice AI</dt><dd>n8n, Vapi, prompt design</dd></div>
+        <div><dt>AI/LLMs</dt><dd>Gemini, Groq, LangGraph, RAG</dd></div>
+        <div><dt>Web &amp; Backend</dt><dd>React, Java, REST/GraphQL, OAuth2, JWT, Oracle SQL, PostgreSQL, RabbitMQ, Socket.IO</dd></div>
+        <div><dt>Tools</dt><dd>Python, JS/TS, Docker, Git, GitLab CI/CD, GitHub Actions</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" data-tone="day" data-clock="478">
+    <div class="wrap contact-grid">
+      <div class="contact-text">
+        <h2>It’s morning. Nothing got missed.</h2>
+        <p class="sub">Tell me what should pick up when you can’t.</p>
+        <a class="btn btn-go btn-big" href="mailto:saumyajoshi.work8@gmail.com"><span class="btn-icon"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><span class="btn-label">saumyajoshi.work8@gmail.com</span></a>
+        <p class="contact-links">
+          <a href="https://www.linkedin.com/in/saumya-joshi-83778b28b/">LinkedIn</a>
+          <a href="https://github.com/Saumyathecoder">GitHub</a>
+          <a href="/resume.pdf" download>Resume</a>
+        </p>
+      </div>
+
+      <div class="free" id="free">
+        <h3>When I’m online</h3>
+        <p class="free-now" id="free-now">Weekdays, 10 PM to 1 AM India time</p>
+        <div class="free-zones" id="free-zones" role="group" aria-label="Show my hours in another time zone" hidden></div>
+        <div class="free-week" id="free-week" aria-hidden="true" hidden></div>
+        <ul class="free-list">
+          <li><span>India</span> 10 PM to 1 AM</li>
+          <li><span>US Eastern</span> <span id="us-hours">11:30 AM to 2:30 PM</span></li>
+          <li><span>UK</span> <span id="uk-hours">4:30 to 7:30 PM</span></li>
+        </ul>
+        <p class="free-more">I also do async work in my mornings.</p>
+      </div>
+    </div>
+    <svg class="street street-day" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMax slice" viewBox="0 0 1600 324"><use href="#street"/></svg>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Saumya Joshi, India. Ridgeline Plumbing &amp; Air and Bluebird Home Cleaning are fictional companies, made up for these demos.</p>
+</footer>
+
+<div class="corner" id="corner" data-tone="night">
+  <p class="clock" aria-hidden="true"><span class="clock-dial" id="dial"></span><span id="clock">2:07 AM</span></p>
+  <button type="button" class="sound" id="sound" aria-pressed="false" hidden><span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sound-label">Sound off</span></button>
+</div>
+
+<script src="/js/voice.js" defer></script>
+<script src="/js/main.js" defer></script>
+</body>
+</html>
